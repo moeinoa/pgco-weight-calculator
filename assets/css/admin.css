@@ -1,0 +1,248 @@
+/* Admin editor for pgco-weight-calculator & price index. Mirrors Ahanshahr's admin.css. */
+#pgco-wc-app,
+#pgco-wc-price-app {
+	direction: rtl;
+	text-align: right;
+	max-width: 1280px;
+}
+
+#pgco-wc-app *,
+#pgco-wc-price-app * {
+	box-sizing: border-box;
+}
+
+.pgco-wc-ver {
+	font-size: 12px;
+	font-weight: 500;
+	color: #646970;
+	margin-inline-start: 6px;
+}
+
+.pgco-wc-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	position: sticky;
+	top: 32px;
+	z-index: 20;
+	background: #f0f0f1;
+	padding: 10px 0;
+	border-bottom: 1px solid #dcdcde;
+	margin-bottom: 14px;
+}
+
+.pgco-wc-sp { flex: 1; }
+.pgco-wc-dirty { color: #b32d2e; font-weight: 600; font-size: 13px; }
+
+.pgco-wc-notice {
+	padding: 10px 14px;
+	border-radius: 4px;
+	margin: 0 0 14px;
+	border-inline-start: 4px solid #2271b1;
+	background: #fff;
+}
+.pgco-wc-notice--ok { border-color: #00a32a; }
+.pgco-wc-notice--err { border-color: #d63638; background: #fcf0f1; }
+
+.pgco-wc-layout {
+	display: grid;
+	grid-template-columns: 250px 1fr;
+	gap: 16px;
+	align-items: start;
+}
+@media (max-width: 900px) {
+	.pgco-wc-layout { grid-template-columns: 1fr; }
+}
+
+.pgco-wc-side {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 12px;
+	position: sticky;
+	top: 90px;
+	max-height: calc(100vh - 110px);
+	overflow: auto;
+}
+.pgco-wc-side h2 { margin: 0 0 8px; font-size: 14px; }
+.pgco-wc-side__list { margin: 0 0 10px; padding: 0; list-style: none; }
+.pgco-wc-side__b {
+	width: 100%;
+	text-align: right;
+	background: none;
+	border: 0;
+	padding: 8px 10px;
+	border-radius: 3px;
+	cursor: pointer;
+	font: inherit;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.pgco-wc-side__b:hover { background: #f0f0f1; }
+.pgco-wc-side__b.is-on { background: #2271b1; color: #fff; }
+.pgco-wc-side__b.is-off { opacity: 0.55; }
+.pgco-wc-side__b svg { flex: none; width: 18px; height: 18px; }
+.pgco-wc-side__meta {
+	margin-inline-start: auto;
+	font-size: 11px;
+	padding: 1px 6px;
+	border-radius: 10px;
+	background: #f0f0f1;
+	color: #50575e;
+}
+.pgco-wc-side__b.is-on .pgco-wc-side__meta { background: rgba(255,255,255,0.25); color: #fff; }
+.pgco-wc-block { width: 100%; }
+
+.pgco-wc-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 14px 16px;
+	margin-bottom: 14px;
+}
+.pgco-wc-card__h {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 10px;
+	flex-wrap: wrap;
+}
+.pgco-wc-card h3 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.pgco-wc-card h4 { margin: 16px 0 8px; font-size: 13px; }
+
+.pgco-wc-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.pgco-wc-tab {
+	border: 1px solid #c3c4c7;
+	background: #fff;
+	padding: 6px 12px;
+	border-radius: 3px;
+	cursor: pointer;
+	font: inherit;
+}
+.pgco-wc-tab.is-on { background: #2271b1; border-color: #2271b1; color: #fff; }
+.pgco-wc-tab.is-off { opacity: 0.6; }
+
+.pgco-wc-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 10px 14px;
+}
+.pgco-wc-f { display: flex; flex-direction: column; gap: 3px; }
+.pgco-wc-f--wide { grid-column: 1 / -1; }
+.pgco-wc-f__l { font-weight: 600; font-size: 12px; }
+.pgco-wc-f__h, .pgco-wc-muted { color: #646970; font-size: 12px; }
+.pgco-wc-f input[type="text"],
+.pgco-wc-f input[type="number"],
+.pgco-wc-f select,
+.pgco-wc-f textarea { width: 100%; }
+.pgco-wc-mono { font-family: Consolas, Menlo, monospace; direction: ltr; text-align: left; }
+
+.pgco-wc-shape-preview {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 4px;
+	border: 1px solid #dcdcde;
+	background: #fff;
+	color: #d71a20;
+}
+
+.pgco-wc-item {
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	padding: 10px;
+	margin-bottom: 10px;
+	background: #fafafa;
+}
+
+.pgco-wc-act { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+#pgco-wc-app .button.pgco-wc-mini,
+#pgco-wc-price-app .button.pgco-wc-mini { min-height: 26px; line-height: 24px; padding: 0 8px; }
+#pgco-wc-app .button.pgco-wc-del,
+#pgco-wc-price-app .button.pgco-wc-del { color: #b32d2e; border-color: #b32d2e; }
+
+.pgco-wc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pgco-wc-chip {
+	font-family: Consolas, Menlo, monospace;
+	direction: ltr;
+	border: 1px solid #2271b1;
+	color: #2271b1;
+	background: #fff;
+	border-radius: 12px;
+	padding: 2px 10px;
+	cursor: pointer;
+	font-size: 12px;
+}
+.pgco-wc-chip--fn { border-color: #8c8f94; color: #50575e; }
+.pgco-wc-chip:hover { background: #f0f6fc; }
+
+.pgco-wc-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.pgco-wc-badge {
+	font-size: 11px;
+	padding: 2px 8px;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 3px;
+	color: #135e96;
+}
+
+.pgco-wc-rule-row {
+	display: grid;
+	grid-template-columns: 1fr 120px 1fr auto;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 6px;
+}
+.pgco-wc-when-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr auto;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 6px;
+}
+@media (max-width: 780px) {
+	.pgco-wc-rule-row,
+	.pgco-wc-when-row { grid-template-columns: 1fr; }
+}
+
+.pgco-wc-result-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: 10px;
+	margin-top: 10px;
+}
+.pgco-wc-stat {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 8px 10px;
+	background: #f9f9f9;
+	font-size: 12px;
+}
+.pgco-wc-stat strong { display: block; font-size: 15px; margin-top: 4px; color: #1d2327; }
+.pgco-wc-stat--accent { border-color: #d71a20; background: #fff5f5; }
+.pgco-wc-stat--accent strong { color: #b71c1c; }
+
+.pgco-wc-debug-pre {
+	direction: ltr;
+	text-align: left;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 10px;
+	overflow: auto;
+	max-height: 240px;
+	font-size: 12px;
+}
+
+.pgco-wc-empty {
+	background: #fff;
+	border: 1px dashed #c3c4c7;
+	padding: 30px;
+	text-align: center;
+	border-radius: 4px;
+}

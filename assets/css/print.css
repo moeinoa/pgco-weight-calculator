@@ -1,0 +1,183 @@
+/* Print stylesheet: completely independent of site theme & dark mode, zero !important.
+ * Always prints a crisp white-paper RTL HTML table (both portrait & landscape) with title «لیست برآورد هزینه».
+ */
+@media print {
+	html,
+	html body,
+	html:is(.pgco-bf, .pgco-dark),
+	html:is(.pgco-bf, .pgco-dark) body {
+		background: #fff;
+		color: #111;
+		color-scheme: light;
+	}
+
+	html body .pgco-wc,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc {
+		--wc-primary: #b71c1c;
+		--wc-primary-soft: #fff5f5;
+		--wc-text: #111111;
+		--wc-muted: #444444;
+		--wc-border: #bbbbbb;
+		--wc-input-border: #bbbbbb;
+		--wc-bg-subtle: #f7f7f7;
+		--wc-surface: #ffffff;
+		color: #111;
+		background: #fff;
+	}
+
+	html body * {
+		visibility: hidden;
+	}
+
+	html body .pgco-wc .pgco-wc__list-panel,
+	html body .pgco-wc .pgco-wc__list-panel * {
+		visibility: visible;
+	}
+
+	html body .pgco-wc .pgco-wc__list-panel,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__list-panel {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		border: 0;
+		padding: 0;
+		margin: 0;
+		box-shadow: none;
+		background: #fff;
+		color: #111;
+	}
+
+	html body .pgco-wc .pgco-wc__print-title {
+		display: block;
+		margin: 0 0 14px;
+		font-size: 18px;
+		font-weight: 700;
+		color: #111;
+		text-align: right;
+	}
+
+	html body .pgco-wc .pgco-wc__list-head,
+	html body .pgco-wc .pgco-wc__list-actions,
+	html body .pgco-wc .pgco-wc__cta-bar,
+	html body .pgco-wc .pgco-wc__del-btn,
+	html body .pgco-wc .pgco-wc__sticky-bar,
+	html body .pgco-wc .pgco-wc__mobile-list,
+	html body .pgco-wc .pgco-wc__mobile-picker,
+	html body .pgco-wc .pgco-wc__table .price-range-words {
+		display: none;
+	}
+
+	html body .pgco-wc .pgco-wc__table-wrap {
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: #fff;
+	}
+
+	html body .pgco-wc .pgco-wc__table,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table {
+		display: table;
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 12px;
+		background: #fff;
+		color: #111;
+	}
+
+	html body .pgco-wc .pgco-wc__table thead {
+		display: table-header-group;
+	}
+
+	html body .pgco-wc .pgco-wc__table tbody {
+		display: table-row-group;
+	}
+
+	html body .pgco-wc .pgco-wc__table tr,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table tr {
+		display: table-row;
+		padding: 0;
+		border: 0;
+		background: #fff;
+	}
+
+	html body .pgco-wc .pgco-wc__table th,
+	html body .pgco-wc .pgco-wc__table td,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table th,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table td {
+		display: table-cell;
+		border: 1px solid #bbb;
+		padding: 8px 10px;
+		color: #111;
+		background: #fff;
+		vertical-align: middle;
+		text-align: right;
+	}
+
+	html body .pgco-wc .pgco-wc__table thead th,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table thead th {
+		background: #efefef;
+		color: #111;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	/* Hide the empty delete-button column AFTER display: table-cell */
+	html body .pgco-wc .pgco-wc__table th.pgco-wc__col-act,
+	html body .pgco-wc .pgco-wc__table td.pgco-wc__col-act,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table th.pgco-wc__col-act,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__table td.pgco-wc__col-act {
+		display: none;
+	}
+
+	html body .pgco-wc .pgco-wc__table tbody td::before {
+		display: none;
+		content: none;
+	}
+
+	html body .pgco-wc .pgco-wc__cell-main,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__cell-main {
+		color: #111;
+	}
+
+	html body .pgco-wc .pgco-wc__cell-sub,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__cell-sub {
+		color: #444;
+	}
+
+	html body .pgco-wc .pgco-wc__approx,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__approx {
+		background: #f5f5f5;
+		color: #333;
+		border: 1px solid #ccc;
+	}
+
+	html body .pgco-wc .pgco-wc__list-totals,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__list-totals {
+		margin-top: 12px;
+		border: 1px solid #ccc;
+		background: #f7f7f7;
+		color: #111;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	html body .pgco-wc .pgco-wc__total-main,
+	html body .pgco-wc .pgco-wc__total-main strong,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__total-main,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__total-main strong {
+		color: #111;
+	}
+
+	html body .pgco-wc .pgco-wc__total-block--price .pgco-wc__total-main strong,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__total-block--price .pgco-wc__total-main strong {
+		color: #b71c1c;
+	}
+
+	html body .pgco-wc .pgco-wc__total-block--price .price-range-words,
+	html:is(.pgco-bf, .pgco-dark) body .pgco-wc .pgco-wc__total-block--price .price-range-words {
+		display: block;
+		font-size: 11px;
+		color: #444;
+		margin-top: 4px;
+	}
+}

@@ -1,0 +1,1426 @@
+{
+  "schema": 1,
+  "products": [
+    {
+      "id": "pipe",
+      "title": "لوله",
+      "subtitle": "لوله گالوانیزه و برق",
+      "shape": "pipe",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "pipe-hot-industrial",
+          "title": "لوله گالوانیزه گرم صنعتی",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "2",
+              "options": [
+                { "value": "1.8", "label": "1.8 mm" },
+                { "value": "2", "label": "2 mm" },
+                { "value": "2.2", "label": "2.2 mm" },
+                { "value": "2.5", "label": "2.5 mm" },
+                { "value": "3", "label": "3 mm" },
+                { "value": "3.5", "label": "3.5 mm" },
+                { "value": "4", "label": "4 mm" },
+                { "value": "5", "label": "5 mm" },
+                { "value": "6", "label": "6 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61678,
+              "label": "لوله گالوانیزه گرم صنعتی (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61680,
+              "label": "لوله گالوانیزه گرم صنعتی (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipe-cold-industrial",
+          "title": "لوله گالوانیزه سرد صنعتی",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "2",
+              "options": [
+                { "value": "1.8", "label": "1.8 mm" },
+                { "value": "2", "label": "2 mm" },
+                { "value": "2.2", "label": "2.2 mm" },
+                { "value": "2.5", "label": "2.5 mm" },
+                { "value": "3", "label": "3 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61677,
+              "label": "لوله گالوانیزه سرد صنعتی (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61672,
+              "label": "لوله گالوانیزه سرد صنعتی (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipe-greenhouse",
+          "title": "لوله گالوانیزه گلخانه",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "2",
+              "options": [
+                { "value": "1.8", "label": "1.8 mm" },
+                { "value": "2", "label": "2 mm" },
+                { "value": "2.2", "label": "2.2 mm" },
+                { "value": "2.5", "label": "2.5 mm" },
+                { "value": "3", "label": "3 mm" },
+                { "value": "3.5", "label": "3.5 mm" },
+                { "value": "4", "label": "4 mm" },
+                { "value": "5", "label": "5 mm" },
+                { "value": "6", "label": "6 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61652,
+              "label": "لوله گالوانیزه گلخانه (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61683,
+              "label": "لوله گالوانیزه گلخانه (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipe-water-test",
+          "title": "لوله گالوانیزه تست آب",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 },
+                { "value": "1/2 2", "label": "2-1/2 اینچ", "num": 7 },
+                { "value": "3", "label": "3 اینچ", "num": 8 },
+                { "value": "4", "label": "4 اینچ", "num": 9 },
+                { "value": "5", "label": "5 اینچ", "num": 10 },
+                { "value": "6", "label": "6 اینچ", "num": 11 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "2.5",
+              "options": [
+                { "value": "2", "label": "2 mm" },
+                { "value": "2.2", "label": "2.2 mm" },
+                { "value": "2.5", "label": "2.5 mm" },
+                { "value": "3", "label": "3 mm" },
+                { "value": "3.5", "label": "3.5 mm" },
+                { "value": "4", "label": "4 mm" },
+                { "value": "5", "label": "5 mm" },
+                { "value": "6", "label": "6 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3],
+                [7, 76.1],
+                [8, 88.9],
+                [9, 114.3],
+                [10, 139.7],
+                [11, 168.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61899,
+              "label": "لوله گالوانیزه تست آب (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61897,
+              "label": "لوله گالوانیزه تست آب (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipe-fabric",
+          "title": "لوله گالوانیزه فابریک",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "2",
+              "options": [
+                { "value": "2", "label": "2 mm" },
+                { "value": "2.2", "label": "2.2 mm" },
+                { "value": "2.5", "label": "2.5 mm" },
+                { "value": "3", "label": "3 mm" },
+                { "value": "4", "label": "4 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 68769,
+              "label": "لوله گالوانیزه فابریک (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 68768,
+              "label": "لوله گالوانیزه فابریک (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipe-electrical-pg",
+          "title": "لوله برق گالوانیزه (PG)",
+          "subtitle": "گرم سبک/سنگین و سرد — متری",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [3, 6],
+          "default_length": 3,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز PG",
+              "type": "select",
+              "unit": "",
+              "default": "PG16",
+              "options": [
+                { "value": "PG13.5", "label": "PG13.5", "num": 1 },
+                { "value": "PG16", "label": "PG16", "num": 2 },
+                { "value": "PG21", "label": "PG21", "num": 3 },
+                { "value": "PG29", "label": "PG29", "num": 4 },
+                { "value": "PG36", "label": "PG36", "num": 5 },
+                { "value": "PG48", "label": "PG48", "num": 6 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "1.2",
+              "options": [
+                { "value": "0.6", "label": "0.6 mm" },
+                { "value": "0.9", "label": "0.9 mm" },
+                { "value": "1", "label": "1 mm" },
+                { "value": "1.2", "label": "1.2 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 20.4],
+                [2, 22.5],
+                [3, 28.3],
+                [4, 37.0],
+                [5, 47.0],
+                [6, 59.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61650,
+              "label": "لوله گالوانیزه عمقی داغ (گرم سنگین)",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61670,
+              "label": "لوله گالوانیزه برق گرم سبک",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (MM)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 68949,
+              "label": "لوله گالوانیزه گرم سبک برق",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61862,
+              "label": "لوله گالوانیزه برق سرد",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (MM)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pipe-conduit-inch",
+          "title": "لوله کاندوئیت اینچی / ضد انفجار",
+          "subtitle": "قیمت بر اساس هر متر",
+          "shape": "pipe",
+          "active": true,
+          "density": 7.85,
+          "lengths": [3, 6],
+          "default_length": 3,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 },
+                { "value": "1/2 2", "label": "2-1/2 اینچ", "num": 7 },
+                { "value": "3", "label": "3 اینچ", "num": 8 },
+                { "value": "4", "label": "4 اینچ", "num": 9 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "number",
+              "unit": "mm",
+              "step": 0.1,
+              "min": 1,
+              "max": 10,
+              "default": "2.5"
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3],
+                [7, 76.1],
+                [8, 88.9],
+                [9, 114.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61645,
+              "label": "لوله کاندوئیت ضد انفجار سبک",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61644,
+              "label": "لوله کاندوئیت ضد انفجار سنگین",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61646,
+              "label": "لوله کاندوئیت سبک",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61668,
+              "label": "لوله کاندوئیت سنگین",
+              "unit": "meter",
+              "row_length": 3,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cable_tray",
+      "title": "سینی کابل",
+      "subtitle": "سینی گالوانیزه گرم و فابریک",
+      "shape": "cable_tray",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "cable-tray-hot",
+          "title": "سینی کابل گالوانیزه گرم",
+          "subtitle": "ضخامت ۱.۲۵ تا ۲ میلی‌متر — متری",
+          "shape": "cable_tray",
+          "active": true,
+          "density": 7.85,
+          "lengths": [2, 3],
+          "default_length": 2,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "w",
+              "label": "عرض سینی",
+              "type": "select",
+              "unit": "cm",
+              "default": "20",
+              "options": [
+                { "value": "10", "label": "10 cm" },
+                { "value": "20", "label": "20 cm" },
+                { "value": "30", "label": "30 cm" },
+                { "value": "40", "label": "40 cm" },
+                { "value": "50", "label": "50 cm" },
+                { "value": "60", "label": "60 cm" }
+              ]
+            },
+            {
+              "key": "h",
+              "label": "ارتفاع لبه",
+              "type": "select",
+              "unit": "cm",
+              "default": "4",
+              "options": [
+                { "value": "4", "label": "4 cm" },
+                { "value": "5", "label": "5 cm" },
+                { "value": "6", "label": "6 cm" },
+                { "value": "8", "label": "8 cm" },
+                { "value": "10", "label": "10 cm" }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت ورق",
+              "type": "select",
+              "unit": "mm",
+              "default": "1.25",
+              "options": [
+                { "value": "1.25", "label": "1.25 mm" },
+                { "value": "1.5", "label": "1.5 mm" },
+                { "value": "2", "label": "2 mm" }
+              ]
+            }
+          ],
+          "tables": {},
+          "formula_kg_m": "(w + 2 * h) * 10 * t * density / 1000",
+          "formula_area_mm2": "(w + 2 * h) * 10 * t",
+          "sources": [
+            {
+              "table_id": 61830,
+              "label": "سینی کابل گرم 1.25 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.25" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61834,
+              "label": "سینی کابل گرم 1.5 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.5" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61835,
+              "label": "سینی کابل گرم 2 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "2" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            }
+          ]
+        },
+        {
+          "id": "cable-tray-fabric",
+          "title": "سینی کابل فابریک (سرد)",
+          "subtitle": "ضخامت ۰.۷ تا ۲ میلی‌متر — متری",
+          "shape": "cable_tray",
+          "active": true,
+          "density": 7.85,
+          "lengths": [2, 3],
+          "default_length": 2,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "w",
+              "label": "عرض سینی",
+              "type": "select",
+              "unit": "cm",
+              "default": "20",
+              "options": [
+                { "value": "10", "label": "10 cm" },
+                { "value": "20", "label": "20 cm" },
+                { "value": "30", "label": "30 cm" },
+                { "value": "40", "label": "40 cm" },
+                { "value": "50", "label": "50 cm" },
+                { "value": "60", "label": "60 cm" }
+              ]
+            },
+            {
+              "key": "h",
+              "label": "ارتفاع لبه",
+              "type": "select",
+              "unit": "cm",
+              "default": "4",
+              "options": [
+                { "value": "4", "label": "4 cm" },
+                { "value": "5", "label": "5 cm" },
+                { "value": "6", "label": "6 cm" }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت ورق",
+              "type": "select",
+              "unit": "mm",
+              "default": "1",
+              "options": [
+                { "value": "0.7", "label": "0.7 mm" },
+                { "value": "0.9", "label": "0.9 mm" },
+                { "value": "1", "label": "1 mm" },
+                { "value": "1.25", "label": "1.25 mm" },
+                { "value": "1.5", "label": "1.5 mm" },
+                { "value": "2", "label": "2 mm" }
+              ]
+            }
+          ],
+          "tables": {},
+          "formula_kg_m": "(w + 2 * h) * 10 * t * density / 1000",
+          "formula_area_mm2": "(w + 2 * h) * 10 * t",
+          "sources": [
+            {
+              "table_id": 61836,
+              "label": "سینی کابل فابریک 0.7 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "0.7" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61840,
+              "label": "سینی کابل فابریک 0.9 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "0.9" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61841,
+              "label": "سینی کابل فابریک 1 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61842,
+              "label": "سینی کابل فابریک 1.25 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.25" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61854,
+              "label": "سینی کابل فابریک 1.5 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.5" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61856,
+              "label": "سینی کابل فابریک 2 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "2" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cable_ladder",
+      "title": "نردبان کابل",
+      "subtitle": "نردبان گالوانیزه گرم و فابریک",
+      "shape": "cable_ladder",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "cable-ladder-hot",
+          "title": "نردبان کابل گالوانیزه گرم",
+          "subtitle": "ضخامت ۱.۲۵ تا ۲ میلی‌متر — متری",
+          "shape": "cable_ladder",
+          "active": true,
+          "density": 7.85,
+          "lengths": [2, 3],
+          "default_length": 2,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "w",
+              "label": "عرض نردبان",
+              "type": "select",
+              "unit": "cm",
+              "default": "20",
+              "options": [
+                { "value": "10", "label": "10 cm" },
+                { "value": "20", "label": "20 cm" },
+                { "value": "30", "label": "30 cm" },
+                { "value": "40", "label": "40 cm" },
+                { "value": "50", "label": "50 cm" },
+                { "value": "60", "label": "60 cm" }
+              ]
+            },
+            {
+              "key": "h",
+              "label": "ارتفاع لبه",
+              "type": "select",
+              "unit": "cm",
+              "default": "6",
+              "options": [
+                { "value": "4", "label": "4 cm" },
+                { "value": "6", "label": "6 cm" },
+                { "value": "8", "label": "8 cm" },
+                { "value": "10", "label": "10 cm" }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت ورق",
+              "type": "select",
+              "unit": "mm",
+              "default": "1.25",
+              "options": [
+                { "value": "1.25", "label": "1.25 mm" },
+                { "value": "1.5", "label": "1.5 mm" },
+                { "value": "2", "label": "2 mm" }
+              ]
+            }
+          ],
+          "tables": {},
+          "formula_kg_m": "(4 * h + 0.33 * w) * 10 * t * density / 1000",
+          "formula_area_mm2": "(4 * h + 0.33 * w) * 10 * t",
+          "sources": [
+            {
+              "table_id": 61884,
+              "label": "نردبان کابل گرم 1.25 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.25" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61885,
+              "label": "نردبان کابل گرم 1.5 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.5" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61886,
+              "label": "نردبان کابل گرم 2 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "2" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            }
+          ]
+        },
+        {
+          "id": "cable-ladder-fabric",
+          "title": "نردبان کابل فابریک (سرد)",
+          "subtitle": "ضخامت ۰.۷ تا ۲ میلی‌متر — متری",
+          "shape": "cable_ladder",
+          "active": true,
+          "density": 7.85,
+          "lengths": [2, 3],
+          "default_length": 2,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "w",
+              "label": "عرض نردبان",
+              "type": "select",
+              "unit": "cm",
+              "default": "20",
+              "options": [
+                { "value": "10", "label": "10 cm" },
+                { "value": "20", "label": "20 cm" },
+                { "value": "30", "label": "30 cm" },
+                { "value": "40", "label": "40 cm" },
+                { "value": "50", "label": "50 cm" },
+                { "value": "60", "label": "60 cm" }
+              ]
+            },
+            {
+              "key": "h",
+              "label": "ارتفاع لبه",
+              "type": "select",
+              "unit": "cm",
+              "default": "6",
+              "options": [
+                { "value": "4", "label": "4 cm" },
+                { "value": "6", "label": "6 cm" },
+                { "value": "8", "label": "8 cm" },
+                { "value": "10", "label": "10 cm" }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت ورق",
+              "type": "select",
+              "unit": "mm",
+              "default": "1",
+              "options": [
+                { "value": "0.7", "label": "0.7 mm" },
+                { "value": "0.9", "label": "0.9 mm" },
+                { "value": "1", "label": "1 mm" },
+                { "value": "1.25", "label": "1.25 mm" },
+                { "value": "1.5", "label": "1.5 mm" },
+                { "value": "2", "label": "2 mm" }
+              ]
+            }
+          ],
+          "tables": {},
+          "formula_kg_m": "(4 * h + 0.33 * w) * 10 * t * density / 1000",
+          "formula_area_mm2": "(4 * h + 0.33 * w) * 10 * t",
+          "sources": [
+            {
+              "table_id": 61888,
+              "label": "نردبان کابل فابریک 0.7 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "0.7" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61889,
+              "label": "نردبان کابل فابریک 0.9 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "0.9" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61890,
+              "label": "نردبان کابل فابریک 1 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61891,
+              "label": "نردبان کابل فابریک 1.25 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.25" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61892,
+              "label": "نردبان کابل فابریک 1.5 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "1.5" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            },
+            {
+              "table_id": 61893,
+              "label": "نردبان کابل فابریک 2 میل",
+              "unit": "meter",
+              "row_length": 2,
+              "price_col": -1,
+              "when": { "t": "2" },
+              "match": [{ "col": "عرض", "expr": "{w}", "mode": "number" }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "box_profile",
+      "title": "قوطی و پروفیل",
+      "subtitle": "گالوانیزه گرم، سرد و گلخانه",
+      "shape": "box",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "box-hot-industrial",
+          "title": "پروفیل گالوانیزه گرم صنعتی",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "box",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            { "key": "a", "label": "عرض مقطع", "type": "number", "unit": "mm", "step": 1, "min": 10, "max": 500, "default": "40" },
+            { "key": "b", "label": "طول مقطع", "type": "number", "unit": "mm", "step": 1, "min": 10, "max": 500, "default": "40" },
+            { "key": "t", "label": "ضخامت", "type": "number", "unit": "mm", "step": 0.1, "min": 0.5, "max": 20, "default": "2" }
+          ],
+          "tables": {},
+          "formula_kg_m": "2 * (a + b - 2 * t) * t * density / 1000",
+          "formula_area_mm2": "2 * (a + b - 2 * t) * t",
+          "sources": [
+            {
+              "table_id": 61651,
+              "label": "پروفیل گالوانیزه گرم صنعتی (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "ابعاد", "expr": "{a}*{b}|{b}*{a}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61676,
+              "label": "پروفیل گالوانیزه گرم صنعتی (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "ابعاد", "expr": "{a}*{b}|{b}*{a}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "box-cold-industrial",
+          "title": "پروفیل گالوانیزه سرد صنعتی",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "box",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            { "key": "a", "label": "عرض مقطع", "type": "number", "unit": "mm", "step": 1, "min": 10, "max": 500, "default": "40" },
+            { "key": "b", "label": "طول مقطع", "type": "number", "unit": "mm", "step": 1, "min": 10, "max": 500, "default": "40" },
+            { "key": "t", "label": "ضخامت", "type": "number", "unit": "mm", "step": 0.1, "min": 0.5, "max": 20, "default": "2" }
+          ],
+          "tables": {},
+          "formula_kg_m": "2 * (a + b - 2 * t) * t * density / 1000",
+          "formula_area_mm2": "2 * (a + b - 2 * t) * t",
+          "sources": [
+            {
+              "table_id": 61674,
+              "label": "پروفیل گالوانیزه سرد صنعتی (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "ابعاد", "expr": "{a}*{b}|{b}*{a}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61673,
+              "label": "پروفیل گالوانیزه سرد صنعتی (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "ابعاد", "expr": "{a}*{b}|{b}*{a}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "box-greenhouse",
+          "title": "قوطی گالوانیزه گلخانه",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "box",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            { "key": "a", "label": "عرض مقطع", "type": "select", "unit": "mm", "default": "40", "options": [{ "value": "40", "label": "40 mm" }, { "value": "70", "label": "70 mm" }, { "value": "80", "label": "80 mm" }] },
+            { "key": "b", "label": "طول مقطع", "type": "select", "unit": "mm", "default": "40", "options": [{ "value": "40", "label": "40 mm" }, { "value": "70", "label": "70 mm" }, { "value": "80", "label": "80 mm" }] },
+            { "key": "t", "label": "ضخامت", "type": "select", "unit": "mm", "default": "2", "options": [{ "value": "2", "label": "2 mm" }, { "value": "2.5", "label": "2.5 mm" }] }
+          ],
+          "tables": {},
+          "formula_kg_m": "2 * (a + b - 2 * t) * t * density / 1000",
+          "formula_area_mm2": "2 * (a + b - 2 * t) * t",
+          "sources": [
+            {
+              "table_id": 61653,
+              "label": "قوطی گالوانیزه گلخانه (شاخه‌ای)",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "ابعاد", "expr": "{a}*{b}|{b}*{a}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61682,
+              "label": "قوطی گالوانیزه گلخانه (کیلویی)",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "ابعاد", "expr": "{a}*{b}|{b}*{a}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fence_post",
+      "title": "پایه فنس",
+      "subtitle": "لوله فنس گالوانیزه گرم",
+      "shape": "fence_post",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "fence-post-hot",
+          "title": "پایه فنس گالوانیزه گرم",
+          "subtitle": "شاخه‌ای و کیلویی",
+          "shape": "fence_post",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6, 3, 2.5],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "size",
+              "label": "سایز (اینچ)",
+              "type": "select",
+              "unit": "اینچ",
+              "default": "1/2",
+              "options": [
+                { "value": "1/2", "label": "1/2 اینچ", "num": 1 },
+                { "value": "3/4", "label": "3/4 اینچ", "num": 2 },
+                { "value": "1", "label": "1 اینچ", "num": 3 },
+                { "value": "1/4 1", "label": "1-1/4 اینچ", "num": 4 },
+                { "value": "1/2 1", "label": "1-1/2 اینچ", "num": 5 },
+                { "value": "2", "label": "2 اینچ", "num": 6 }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "1.8",
+              "options": [
+                { "value": "1.8", "label": "1.8 mm" },
+                { "value": "2", "label": "2 mm" },
+                { "value": "2.2", "label": "2.2 mm" },
+                { "value": "2.5", "label": "2.5 mm" },
+                { "value": "3", "label": "3 mm" },
+                { "value": "3.5", "label": "3.5 mm" },
+                { "value": "4", "label": "4 mm" },
+                { "value": "5", "label": "5 mm" },
+                { "value": "6", "label": "6 mm" }
+              ]
+            }
+          ],
+          "tables": {
+            "od": {
+              "columns": ["idx", "d"],
+              "rows": [
+                [1, 21.3],
+                [2, 26.9],
+                [3, 33.7],
+                [4, 42.4],
+                [5, 48.3],
+                [6, 60.3]
+              ]
+            }
+          },
+          "formula_kg_m": "pi * (lookup('od', size, 'd') - t) * t * density / 1000",
+          "formula_area_mm2": "pi * (lookup('od', size, 'd') - t) * t",
+          "sources": [
+            {
+              "table_id": 61876,
+              "label": "قیمت لوله فنس شاخه‌ای",
+              "unit": "branch",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            },
+            {
+              "table_id": 61875,
+              "label": "قیمت لوله فنس کیلویی",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "سایز (اینچ)", "expr": "{size}", "mode": "exact" },
+                { "col": "ضخامت (mm)", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angle",
+      "title": "نبشی",
+      "subtitle": "نبشی گالوانیزه",
+      "shape": "angle",
+      "active": true,
+      "subcategories": [
+        {
+          "id": "angle-galvanized",
+          "title": "نبشی گالوانیزه",
+          "subtitle": "قیمت بر اساس کیلوگرم",
+          "shape": "angle",
+          "active": true,
+          "density": 7.85,
+          "lengths": [6],
+          "default_length": 6,
+          "length_unit": "m",
+          "count_unit": "شاخه",
+          "fields": [
+            {
+              "key": "a",
+              "label": "بال اول",
+              "type": "select",
+              "unit": "mm",
+              "default": "40",
+              "options": [
+                { "value": "30", "label": "30 mm" },
+                { "value": "40", "label": "40 mm" },
+                { "value": "50", "label": "50 mm" },
+                { "value": "60", "label": "60 mm" },
+                { "value": "70", "label": "70 mm" },
+                { "value": "80", "label": "80 mm" },
+                { "value": "100", "label": "100 mm" }
+              ]
+            },
+            {
+              "key": "b",
+              "label": "بال دوم",
+              "type": "select",
+              "unit": "mm",
+              "default": "40",
+              "options": [
+                { "value": "30", "label": "30 mm" },
+                { "value": "40", "label": "40 mm" },
+                { "value": "50", "label": "50 mm" },
+                { "value": "60", "label": "60 mm" },
+                { "value": "70", "label": "70 mm" },
+                { "value": "80", "label": "80 mm" },
+                { "value": "100", "label": "100 mm" }
+              ]
+            },
+            {
+              "key": "t",
+              "label": "ضخامت",
+              "type": "select",
+              "unit": "mm",
+              "default": "4",
+              "options": [
+                { "value": "3", "label": "3 mm" },
+                { "value": "4", "label": "4 mm" },
+                { "value": "5", "label": "5 mm" },
+                { "value": "6", "label": "6 mm" },
+                { "value": "7", "label": "7 mm" },
+                { "value": "8", "label": "8 mm" },
+                { "value": "10", "label": "10 mm" }
+              ]
+            }
+          ],
+          "tables": {},
+          "formula_kg_m": "(a + b - t) * t * density / 1000",
+          "formula_area_mm2": "(a + b - t) * t",
+          "sources": [
+            {
+              "table_id": 62261,
+              "label": "قیمت نبشی گالوانیزه",
+              "unit": "kg",
+              "row_length": 6,
+              "price_col": -1,
+              "when": {},
+              "match": [
+                { "col": "محصول", "expr": "{a}*{b}|{b}*{a}", "mode": "contains" },
+                { "col": "ضخامت", "expr": "{t}", "mode": "number" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
